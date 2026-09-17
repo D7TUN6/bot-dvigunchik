@@ -1,0 +1,70 @@
+# ===== Runtime data (chat history, learned models) — НЕ КОММИТИТЬ =====
+brain*.json
+brain_v2.db
+brain_v2.db-shm
+brain_v2.db-wal
+*.db
+*.db-shm
+*.db-wal
+result.json
+newdata/
+*.json.tmp
+*.json.bak
+*.bak.tar.gz
+
+# ===== Telegram exports / training data =====
+new_exports/
+exports/
+*.telegram_export*
+
+# ===== Secrets & credentials — НИКОГДА НЕ КОММИТИТЬ =====
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.p8
+*.cer
+id_rsa
+id_rsa.pub
+id_ed25519
+id_ed25519.pub
+credentials*
+secrets*
+*.secret
+config/local.json
+config/production.json
+config/*.local.json
+
+# ===== Build artifacts =====
+target/
+Cargo.lock.bak
+
+# ===== Python artifacts =====
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+build/
+*.so
+
+# ===== Logs =====
+*.log
+logs/
+
+# ===== Editor / OS junk =====
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~
