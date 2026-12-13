@@ -7,7 +7,7 @@ RUN rm -rf /usr/local/lib/python3.13/site-packages/pip /usr/local/lib/python3.13
 COPY . .
 RUN mkdir -p /data \
  && chmod -R a+rX /src \
- && mkdir -p /libs && for b in /usr/local/bin/python3.13 ; do ldd "$b" 2>/dev/null | awk '/=> \// {print $3}'; done > /tmp/libs.txt && find /usr/local/lib/python3.13/lib-dynload /install -name '*.so' ! -name '_tkinter*.so' -exec ldd {} + 2>/dev/null | awk '/=> \// {print $3}' >> /tmp/libs.txt && sort -u /tmp/libs.txt | while read -r lib; do cp --parents "$lib" /libs/ 2>/dev/null || true; done
+ && mkdir -p /libs && for b in /usr/local/bin/python3.13 ; do ldd "$b" 2>/dev/null | awk '/=> \// {print $3}'; done > /tmp/libs.txt && find /usr/local/lib/python3.13/lib-dynload /install -name '*.so' ! -name '_tkinter*.so' -exec ldd {} + 2>/dev/null | awk '/=> \// {print $3}' >> /tmp/libs.txt && sort -u /tmp/libs.txt | while read -r lib; do real=$(readlink -f "$lib"); dest="$(dirname "$real")/$(basename "$lib")"; mkdir -p "/libs$(dirname "$dest")"; cp "$real" "/libs$dest" 2>/dev/null || true; done
 
 FROM gcr.io/distroless/cc-debian13:nonroot
 
