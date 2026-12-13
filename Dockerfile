@@ -1,4 +1,4 @@
-FROM docker.io/library/python:3.13-slim-bookworm AS builder
+FROM docker.io/library/python:3.15-slim-bookworm AS builder
 
 WORKDIR /src
 COPY requirements.txt .
