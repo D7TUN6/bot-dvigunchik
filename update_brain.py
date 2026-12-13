@@ -37,7 +37,6 @@ def tokenize(text):
 
 
 def file_hash(path):
-    """sha256 hash of file contents for dedup tracking."""
     h = hashlib.sha256()
     with open(path, "rb") as f:
         for chunk in iter(lambda: f.read(65536), b""):
@@ -46,7 +45,6 @@ def file_hash(path):
 
 
 def load_processed(path):
-    """load processed files registry."""
     if os.path.exists(path):
         try:
             with open(path, "r", encoding="utf-8") as f:
@@ -57,7 +55,6 @@ def load_processed(path):
 
 
 def save_processed(path, data):
-    """save processed files registry."""
     tmp = path + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
@@ -65,7 +62,6 @@ def save_processed(path, data):
 
 
 def load_brain(path):
-    """load existing brain database."""
     if os.path.exists(path):
         try:
             with open(path, "r", encoding="utf-8") as f:
@@ -76,7 +72,6 @@ def load_brain(path):
 
 
 def save_brain(brain, path):
-    """save brain database atomically."""
     tmp = path + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
         json.dump(dict(brain), f, ensure_ascii=False)
@@ -84,7 +79,6 @@ def save_brain(brain, path):
 
 
 def process_file(file_path):
-    """parse one telegram export json, return list of (key, next_word) tuples."""
     try:
         with open(file_path, "r", encoding="utf-8") as f:
             data = json.load(f)
@@ -115,7 +109,6 @@ def process_file(file_path):
 
 
 def merge_transitions(brain, transitions):
-    """merge transitions into brain with deduplication. returns count of new entries."""
     new_count = 0
     for key, next_word in transitions:
         followers = brain[key]
@@ -179,7 +172,7 @@ def main():
     save_processed(PROCESSED_FILE, processed)
 
     final_keys = len(brain)
-    print(f"\nsummary:")
+    print("\nsummary:")
     print(f"  files processed: {files_processed}")
     print(f"  new transitions: {total_new}")
     print(f"  brain keys: {initial_keys} -> {final_keys}")

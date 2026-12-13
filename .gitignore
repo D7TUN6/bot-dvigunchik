@@ -1,4 +1,3 @@
-# ===== Runtime data (chat history, learned models) — НЕ КОММИТИТЬ =====
 brain*.json
 brain_v2.db
 brain_v2.db-shm
@@ -7,17 +6,15 @@ brain_v2.db-wal
 *.db-shm
 *.db-wal
 result.json
-newdata/
+newdata/brain_v2.json
 *.json.tmp
 *.json.bak
 *.bak.tar.gz
 
-# ===== Telegram exports / training data =====
 new_exports/
 exports/
 *.telegram_export*
 
-# ===== Secrets & credentials — НИКОГДА НЕ КОММИТИТЬ =====
 .env
 .env.*
 !.env.example
@@ -38,11 +35,9 @@ config/local.json
 config/production.json
 config/*.local.json
 
-# ===== Build artifacts =====
 target/
 Cargo.lock.bak
 
-# ===== Python artifacts =====
 __pycache__/
 *.py[cod]
 *$py.class
@@ -57,14 +52,14 @@ dist/
 build/
 *.so
 
-# ===== Logs =====
 *.log
 logs/
 
-# ===== Editor / OS junk =====
 .DS_Store
 Thumbs.db
 .idea/
 .vscode/
 *.swp
 *~
+processed_files.json
+userdata/

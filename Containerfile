@@ -1,0 +1,29 @@
+FROM docker.io/library/python:3.13-slim-bookworm AS builder
+
+WORKDIR /src
+COPY requirements.txt .
+RUN pip install --no-cache-dir --prefix=/install -r requirements.txt
+COPY . .
+RUN mkdir -p /data \
+ && mkdir -p /libs && for b in /usr/local/bin/python3.13 ; do ldd "$b" 2>/dev/null | awk '/=> \// {print $3}'; done > /tmp/libs.txt && find /usr/local/lib/python3.13/lib-dynload /install -name '*.so' ! -name '_tkinter*.so' -exec ldd {} + 2>/dev/null | awk '/=> \// {print $3}' >> /tmp/libs.txt && sort -u /tmp/libs.txt | while read -r lib; do cp --parents "$lib" /libs/ 2>/dev/null || true; done
+
+FROM gcr.io/distroless/cc-debian12:nonroot
+
+COPY --from=builder /libs/ /
+COPY --from=builder /usr/local/bin/python3.13 /usr/local/bin/python3.13
+COPY --from=builder /usr/local/lib/python3.13 /usr/local/lib/python3.13
+COPY --from=builder /install/lib/python3.13/site-packages /usr/local/lib/python3.13/site-packages
+COPY --chown=1000:100 --from=builder /data /data
+COPY --from=builder /src /app
+
+WORKDIR /app
+
+ENV PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PATH=/usr/local/bin:/usr/bin:/bin
+ENV DB_PATH=/data/brain_v2.db \
+    LOG_FILE=/data/bot.log
+# uid 1000 with keep-id keeps bind mounts owned by the account
+USER 1000:100
+VOLUME ["/data"]
+ENTRYPOINT ["/usr/local/bin/python3", "/app/main.py"]

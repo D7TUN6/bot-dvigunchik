@@ -17,7 +17,6 @@ def extract_text(text_field):
     return ""
 
 def clean_text(text, regex):
-    # убираем ссылки, упоминания и оставляем только валидные токены
     text = re.sub(r"http\S+|@\S+", "", text)
     return regex.findall(text.lower())
 

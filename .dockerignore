@@ -1,0 +1,13 @@
+.git
+__pycache__
+*.pyc
+.env
+tests/
+brain.json
+brain_v2.db*
+result.json
+bot.log
+processed_files.json
+newdata/brain_v2.json
+exports/
+new_exports/
