@@ -94,7 +94,7 @@ MIT
 
 ## Container
 
-The repo ships a distroless `Containerfile`:
+The repo ships a distroless `Dockerfile`:
 
 ```sh
 podman build -t docker.io/d7tun6/bot-dvigunchik:latest .
