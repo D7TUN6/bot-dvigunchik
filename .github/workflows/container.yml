@@ -5,6 +5,14 @@ on:
     branches: [main]
     tags: ["v*"]
   pull_request:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      push_to_registry:
+        description: "Push image to Docker Hub"
+        type: boolean
+        default: true
 
 permissions:
   contents: read
@@ -17,7 +25,18 @@ jobs:
       security-events: write
     steps:
       - uses: actions/checkout@v4
-      - name: Build image
+      - name: Check Docker Hub secrets
+        id: dockerhub
+        env:
+          DH_USER: ${{ secrets.DOCKERHUB_USERNAME }}
+          DH_PASS: ${{ secrets.DOCKERHUB_TOKEN }}
+        run: |
+          if [ -n "$DH_USER" ] && [ -n "$DH_PASS" ]; then
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Build image for scanning
         uses: docker/build-push-action@v6
         with:
           context: .
@@ -38,16 +57,27 @@ jobs:
         if: always()
         with:
           sarif_file: trivy.sarif
+      - name: Compute image tags
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: docker.io/d7tun6/bot-dvigunchik
+          tags: |
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
+            type=ref,event=tag
+            type=sha
+            type=raw,value=latest
       - name: Log in to Docker Hub
         uses: docker/login-action@v3
-        if: startsWith(github.ref, 'refs/tags/v')
+        if: steps.dockerhub.outputs.configured == 'true' && (github.event_name == 'release' || startsWith(github.ref, 'refs/tags/v') || inputs.push_to_registry)
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
       - name: Push image
         uses: docker/build-push-action@v6
-        if: startsWith(github.ref, 'refs/tags/v')
+        if: steps.dockerhub.outputs.configured == 'true' && (github.event_name == 'release' || startsWith(github.ref, 'refs/tags/v') || inputs.push_to_registry)
         with:
           context: .
           push: true
-          tags: docker.io/d7tun6/bot-dvigunchik:latest
+          tags: ${{ steps.meta.outputs.tags }}
