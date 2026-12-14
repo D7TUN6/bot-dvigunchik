@@ -41,7 +41,7 @@ def main():
         print("error: no messages found in json")
         sys.exit(1)
 
-    word_regex = re.compile(r"[а-яа-ёa-z0-9\-]+")
+    word_regex = re.compile(r"[а-яёa-z0-9\-]+")
     brain = defaultdict(list)
     total_parsed = 0
 

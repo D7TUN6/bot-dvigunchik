@@ -70,7 +70,7 @@ def process_file(file_path, brain, regex):
 def main():
     exports_dir = "exports"
     output_file = "brain_v2.json"
-    word_regex = re.compile(r"[а-яа-ёa-z0-9\-]+")
+    word_regex = re.compile(r"[а-яёa-z0-9\-]+")
 
     if os.path.exists(output_file):
         print(f"loading existing {output_file} to merge new data...")
