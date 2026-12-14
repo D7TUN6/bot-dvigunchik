@@ -37,7 +37,7 @@ jobs:
             echo "configured=false" >> "$GITHUB_OUTPUT"
           fi
       - name: Build image for scanning
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: .
           push: false
@@ -75,7 +75,7 @@ jobs:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
       - name: Push image
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         if: steps.dockerhub.outputs.configured == 'true' && (github.event_name == 'release' || startsWith(github.ref, 'refs/tags/v') || inputs.push_to_registry)
         with:
           context: .
