@@ -59,7 +59,7 @@ jobs:
           sarif_file: trivy.sarif
       - name: Compute image tags
         id: meta
-        uses: docker/metadata-action@v5
+        uses: docker/metadata-action@v6
         with:
           images: docker.io/d7tun6/bot-dvigunchik
           tags: |
